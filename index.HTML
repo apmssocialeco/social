@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APMS SOCIAL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#070b1e;
+  --surface:rgba(20,29,66,0.75);
+  --card:rgba(26,38,84,0.88);
+  --line:rgba(120,145,255,0.25);
+  --ink:#f2f5ff;
+  --mute:#9aa8d6;
+  --pri:#4f6bff;
+  --pri2:#9b4dff;
+  --acc:#ffb800;
+  --ok:#10b981;
+  --bad:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:radial-gradient(circle at 15% 20%,#182563 0%,#070b1e 55%,#040714 100%);
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  perspective:1200px;
+}
+h1,h2,h3,.brand{font-family:"Fredoka",sans-serif}
+
+/* 3D School Theme Background */
+.scene-3d{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  transform-style:preserve-3d;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;
+  animation:orbFloat 14s ease-in-out infinite alternate;
+}
+.orb1{width:380px;height:380px;background:#3a55ff;top:-80px;left:-60px}
+.orb2{width:420px;height:420px;background:#9b4dff;bottom:-100px;right:-80px;animation-delay:3s}
+.orb3{width:260px;height:260px;background:#ffb800;top:45%;left:55%;opacity:.2;animation-delay:6s}
+@keyframes orbFloat{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(40px,-50px,60px) scale(1.15)}
+}
+.float-item{
+  position:absolute;font-size:2.5rem;opacity:.22;
+  animation:school3D 11s ease-in-out infinite;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));
+}
+@keyframes school3D{
+  0%,100%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg) rotateZ(-8deg)}
+  50%{transform:translate3d(0,-32px,45px) rotateX(18deg) rotateY(22deg) rotateZ(10deg)}
+}
+
+/* Navbar */
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 24px;
+  background:rgba(10,16,44,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.logo-3d{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,var(--pri),var(--pri2),var(--acc));
+  display:grid;place-items:center;font-size:1.5rem;
+  box-shadow:0 8px 20px rgba(79,107,255,.45);
+  animation:spinBadge 8s ease-in-out infinite;
+}
+@keyframes spinBadge{
+  0%,100%{transform:rotateY(0deg) rotateX(0deg)}
+  50%{transform:rotateY(20deg) rotateX(10deg)}
+}
+.brand{
+  font-size:1.55rem;letter-spacing:.8px;
+  background:linear-gradient(90deg,#fff,#ffd56b);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sub-brand{font-size:.78rem;color:var(--mute);font-weight:700}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Buttons & Inputs */
+button{
+  cursor:pointer;border:0;border-radius:12px;padding:10px 18px;
+  font:700 .9rem "Plus Jakarta Sans",sans-serif;color:#fff;
+  background:linear-gradient(135deg,var(--pri),var(--pri2));
+  box-shadow:0 6px 18px rgba(79,107,255,.35);
+  transition:transform .2s,box-shadow .2s;
+}
+button:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 24px rgba(79,107,255,.5)}
+button.gold{background:linear-gradient(135deg,#f59e0b,#ffb800);color:#1d1400;box-shadow:0 6px 18px rgba(255,184,0,.35)}
+button.ghost{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid var(--line)}
+button.edit-btn{background:rgba(79,107,255,.25);color:#bcd0ff;border:1px solid rgba(79,107,255,.45);box-shadow:none;padding:6px 12px;font-size:.8rem}
+button.danger{background:rgba(239,68,68,.22);color:#ff9494;border:1px solid rgba(239,68,68,.45);box-shadow:none;padding:6px 12px;font-size:.8rem}
+button.danger-solid{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;box-shadow:0 6px 18px rgba(239,68,68,.35)}
+input,select{
+  width:100%;padding:11px 14px;border-radius:12px;
+  border:1.5px solid var(--line);background:rgba(9,14,38,.88);
+  color:var(--ink);font:600 .94rem "Plus Jakarta Sans",sans-serif;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,184,0,.2)}
+
+/* Container & Hero */
+.container{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:24px 18px 80px}
+.hero-banner{
+  background:linear-gradient(135deg,rgba(44,69,214,.58),rgba(130,52,235,.58));
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:26px;padding:34px 26px;margin-bottom:26px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  transform-style:preserve-3d;
+  transition:transform .25s ease;
+  text-align:center;
+}
+.hero-pill{
+  display:inline-block;padding:6px 16px;border-radius:99px;
+  background:rgba(255,184,0,.2);border:1px solid rgba(255,184,0,.5);
+  color:#ffd666;font-weight:800;font-size:.82rem;margin-bottom:10px;
+}
+.hero-banner h1{
+  font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;letter-spacing:1.2px;
+  margin-bottom:8px;text-shadow:0 6px 20px rgba(0,0,0,.38);
+}
+.hero-banner p{color:#dbe3ff;max-width:660px;margin:0 auto;font-size:1rem}
+
+/* Folder Archive Box */
+.folder-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:20px;margin-bottom:26px;backdrop-filter:blur(14px);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.folder-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.folder-head h2{font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.folder-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px}
+.folder-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:rgba(10,16,44,.75);border:1px solid var(--line);
+  border-radius:14px;padding:10px 14px;
+}
+.folder-row-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.type-tag{
+  font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:8px;text-transform:uppercase;
+  background:rgba(79,107,255,.25);color:#b7c9ff;flex:none;
+}
+.folder-title{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder-time{font-size:.76rem;color:#ffd666;font-weight:700;white-space:nowrap}
+
+/* Filter Tabs */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tab-btn{
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  box-shadow:none;padding:10px 20px;border-radius:99px;
+}
+.tab-btn.active{background:linear-gradient(135deg,var(--acc),#ff9100);color:#1d1200;border-color:transparent;box-shadow:0 8px 20px rgba(255,184,0,.35)}
+
+/* Section Headings */
+.sec-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:26px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.sec-title h2{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+.count-badge{background:rgba(79,107,255,.25);color:#adc0ff;padding:3px 12px;border-radius:99px;font-size:.82rem;font-weight:800}
+
+/* 3D Cards Grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px}
+.card-3d{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.4);
+  transform-style:preserve-3d;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card-3d:hover{
+  transform:translateY(-8px) rotateX(4deg) rotateY(-4deg);
+  border-color:var(--acc);
+  box-shadow:0 24px 48px rgba(79,107,255,.35);
+}
+.media-box{width:100%;height:195px;background:#050817;position:relative;overflow:hidden}
+.media-box img,.media-box video,.media-box iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.card-body{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.card-body h3{font-size:1.12rem;color:#fff}
+.card-meta{font-size:.78rem;color:var(--mute);line-height:1.45}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+
+/* Website Link 3D Tile */
+.link-card-wrap{
+  background:linear-gradient(145deg,rgba(35,52,115,.9),rgba(20,30,72,.95));
+  border:1px solid rgba(120,150,255,.3);border-radius:20px;padding:18px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.link-card-wrap:hover{
+  transform:translateY(-6px) rotateX(5deg) rotateY(4deg);
+  border-color:var(--acc);box-shadow:0 20px 40px rgba(255,184,0,.22);
+}
+.link-tile{
+  display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+}
+.link-icon{
+  width:50px;height:50px;border-radius:15px;flex:none;
+  background:linear-gradient(135deg,var(--acc),#ff7b00);color:#1c1200;
+  display:grid;place-items:center;font-size:1.45rem;font-weight:800;
+}
+.link-info{flex:1;min-width:0}
+.link-info h3{font-size:1.14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-info span{font-size:.8rem;color:#9eb2ff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Admin Panel */
+.admin-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:22px;margin-bottom:28px;backdrop-filter:blur(16px);
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.admin-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:16px}
+.upload-card{
+  background:rgba(10,16,44,.78);border:1px solid var(--line);
+  border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;
+}
+.upload-card h3{font-size:1.1rem;color:#ffd666}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;
+  background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);
+  color:#6ee7b7;font-size:.8rem;font-weight:800;
+}
+
+/* Modals */
+.modal-bg{
+  position:fixed;inset:0;z-index:50;background:rgba(4,7,20,.84);
+  backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:100%;max-width:410px;background:#121b45;border:1px solid var(--line);
+  border-radius:24px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.65);
+  animation:popIn .3s cubic-bezier(.2,1.3,.4,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(20px)}}
+.modal h2{margin-bottom:8px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--mute);margin-bottom:5px}
+.err{color:#ff7b7b;font-size:.85rem;font-weight:700;min-height:1.3em;margin-bottom:8px}
+.empty{text-align:center;padding:30px;color:var(--mute);background:rgba(255,255,255,.03);border-radius:18px;border:1px dashed var(--line)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:88vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+
+<!-- 3D School Theme Background -->
+<div class="scene-3d" id="bgScene">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="brand-wrap">
+    <div class="logo-3d">🎓</div>
+    <div>
+      <div class="brand">APMS SOCIAL</div>
+      <div class="sub-brand">School Digital Archive &amp; Media Portal</div>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <span class="status-pill" id="saveBadge">● Auto-Saved</span>
+    <button class="gold" id="adminBtn" onclick="openLogin()">🔐 Admin Login</button>
+    <button class="ghost" id="logoutBtn" style="display:none" onclick="adminLogout()">Sign Out</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 3D Hero -->
+  <section class="hero-banner" id="heroCard">
+    <div class="hero-pill">🏛️ APMS SOCIAL DIGITAL PORTAL</div>
+    <h1>APMS SOCIAL</h1>
+    <p>Official school portal for educational photos, videos, and important resource links — automatically updated with date and time stamps.</p>
+  </section>
+
+  <!-- Admin Dashboard (Visible Only When Admin Logs In) -->
+  <section class="admin-box" id="adminPanel" style="display:none">
+    <div class="admin-top">
+      <div>
+        <h2>⚙️ Admin Control Panel</h2>
+        <p style="color:var(--mute);font-size:.9rem">All uploads, edits, and deletions are saved permanently and updated in the portal folder with exact date &amp; time.</p>
+      </div>
+      <div class="admin-controls">
+        <span class="status-pill" id="adminSyncText">✅ Auto-Saved</span>
+        <button class="danger-solid" onclick="deleteAllData()">🗑️ Delete All Data</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Add Website Link -->
+      <div class="upload-card">
+        <h3>🔗 Add Website Link</h3>
+        <input id="linkTitle" placeholder="Display Name for Link">
+        <input id="linkUrl" placeholder="Website URL (https://...)">
+        <button onclick="addLink()">Save &amp; Publish Link</button>
+      </div>
+
+      <!-- Add Photo -->
+      <div class="upload-card">
+        <h3>🖼️ Upload Photo</h3>
+        <input id="photoTitle" placeholder="Photo Title">
+        <input id="photoFile" type="file" accept="image/*">
+        <input id="photoUrl" placeholder="Or Direct Image URL (Optional)">
+        <button onclick="addPhoto()">Save &amp; Publish Photo</button>
+      </div>
+
+      <!-- Add Video -->
+      <div class="upload-card">
+        <h3>🎬 Upload Video</h3>
+        <input id="videoTitle" placeholder="Video Title">
+        <input id="videoFile" type="file" accept="video/*">
+        <input id="videoUrl" placeholder="Or YouTube / MP4 Video URL">
+        <button onclick="addVideo()">Save &amp; Publish Video</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Central Updates Folder (Auto Date & Time Log) -->
+  <section class="folder-box">
+    <div class="folder-head">
+      <h2>📁 APMS SOCIAL Updates Folder</h2>
+      <span class="count-badge" id="folderCount">0 Files</span>
+    </div>
+    <div class="folder-list" id="folderList"></div>
+  </section>
+
+  <!-- Category Filter Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="setFilter('all',this)">✨ All Content</button>
+    <button class="tab-btn" onclick="setFilter('links',this)">🔗 Website Links</button>
+    <button class="tab-btn" onclick="setFilter('photos',this)">🖼️ Photos</button>
+    <button class="tab-btn" onclick="setFilter('videos',this)">🎬 Videos</button>
+  </div>
+
+  <!-- Public Sections -->
+  <div id="secLinks">
+    <div class="sec-title">
+      <h2>🔗 Website Links</h2>
+      <span class="count-badge" id="cntLinks">0</span>
+    </div>
+    <div class="cards-grid" id="gridLinks"></div>
+  </div>
+
+  <div id="secPhotos">
+    <div class="sec-title">
+      <h2>🖼️ Photo Gallery</h2>
+      <span class="count-badge" id="cntPhotos">0</span>
+    </div>
+    <div class="cards-grid" id="gridPhotos"></div>
+  </div>
+
+  <div id="secVideos">
+    <div class="sec-title">
+      <h2>🎬 Video Gallery</h2>
+      <span class="count-badge" id="cntVideos">0</span>
+    </div>
+    <div class="cards-grid" id="gridVideos"></div>
+  </div>
+</div>
+
+<!-- Admin Login Modal (Only Admin Login Option) -->
+<div class="modal-bg" id="loginModal" onclick="if(event.target===this)closeLogin()">
+  <div class="modal">
+    <h2>🔐 Admin Login</h2>
+    <div class="field">
+      <label for="admUser">Username</label>
+      <input id="admUser" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="admPass">Password</label>
+      <input id="admPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <div class="err" id="loginErr"></div>
+    <div style="display:flex;gap:10px">
+      <button style="flex:1" onclick="doAdminLogin()">Admin Login</button>
+      <button class="ghost" onclick="closeLogin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Item Modal -->
+<div class="modal-bg" id="editModal" onclick="if(event.target===this)closeEdit()">
+  <div class="modal">
+    <h2>✏️ Edit Item</h2>
+    <div class="field">
+      <label for="editTitleInput">Title / Display Name</label>
+      <input id="editTitleInput">
+    </div>
+    <div class="field" id="editUrlField">
+      <label for="editUrlInput">URL</label>
+      <input id="editUrlInput">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button style="flex:1" onclick="saveEdit()">Save Changes</button>
+      <button class="ghost" onclick="closeEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Fullscreen Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lbImg" alt="Preview">
+</div>
+
+<!-- Optional Firebase for Online Cloud Sync -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+// ================================================================
+// ADMIN CREDENTIALS (Hidden from UI)
+// ================================================================
+var ADMIN_USER = "ADMIN";
+var ADMIN_PASS = "Social@910";
+
+// ================================================================
+// OPTIONAL FIREBASE CONFIG (Online Multi-Device Sync)
+// ================================================================
+var firebaseConfig = {
+  apiKey: "REPLACE_API_KEY",
+  authDomain: "REPLACE.firebaseapp.com",
+  databaseURL: "https://REPLACE-default-rtdb.firebaseio.com",
+  projectId: "REPLACE",
+  storageBucket: "REPLACE.appspot.com",
+  messagingSenderId: "REPLACE",
+  appId: "REPLACE"
+};
+
+var useFirebase = false, db = null;
+if (typeof firebase !== "undefined" && firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("REPLACE") === -1) {
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    useFirebase = true;
+  } catch (e) {}
+}
+
+// ================================================================
+// 3D SCHOOL FLOATING ICONS & HERO TILT
+// ================================================================
+(function init3D() {
+  var icons = ["📚", "🌍", "🏛️", "🎓", "🧭", "✏️", "🗺️", "🏆", "🔬", "📖"];
+  var bg = document.getElementById("bgScene");
+  for (var i = 0; i < icons.length; i++) {
+    var sp = document.createElement("span");
+    sp.className = "float-item";
+    sp.textContent = icons[i];
+    sp.style.left = ((i * 19 + 4) % 92) + "%";
+    sp.style.top = ((i * 29 + 7) % 86) + "%";
+    sp.style.animationDelay = (i * 0.7) + "s";
+    bg.appendChild(sp);
+  }
+  var hero = document.getElementById("heroCard");
+  hero.addEventListener("mousemove", function(e) {
+    var r = hero.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    hero.style.transform = "rotateY(" + (x * 8) + "deg) rotateX(" + (-y * 8) + "deg)";
+  });
+  hero.addEventListener("mouseleave", function() {
+    hero.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+})();
+
+// ================================================================
+// PERMANENT AUTO-STORAGE (IndexedDB + Optional Firebase Sync)
+// ================================================================
+var DB_NAME = "apms_social_permanent_v2";
+var STORE_NAME = "apms_folder_store";
+var state = { links: [], photos: [], videos: [] };
+var isAdmin = false;
+var editingTarget = null;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function(c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+
+function nowStamp() {
+  var d = new Date();
+  var dd = String(d.getDate()).padStart(2, "0");
+  var mm = String(d.getMonth() + 1).padStart(2, "0");
+  var yyyy = d.getFullYear();
+  var hh = String(d.getHours()).padStart(2, "0");
+  var min = String(d.getMinutes()).padStart(2, "0");
+  var ss = String(d.getSeconds()).padStart(2, "0");
+  return dd + "/" + mm + "/" + yyyy + ", " + hh + ":" + min + ":" + ss;
+}
+
+function openIDB() {
+  return new Promise(function(resolve, reject) {
+    var req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function(e) {
+      var idb = e.target.result;
+      if (!idb.objectStoreNames.contains(STORE_NAME)) idb.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = function(e) { resolve(e.target.result); };
+    req.onerror = function(e) { reject(e.target.error); };
+  });
+}
+
+async function saveAllData() {
+  $("saveBadge").textContent = "⏳ Auto-Saving...";
+  if ($("adminSyncText")) $("adminSyncText").textContent = "⏳ Saving...";
+
+  try {
+    var idb = await openIDB();
+    var tx = idb.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(state, "folderData");
+  } catch (e) {
+    console.warn("IndexedDB save warning:", e);
+  }
+
+  if (useFirebase && db) {
+    try {
+      var cloudData = {
+        links: state.links,
+        photos: state.photos.filter(function(p) { return p.src && p.src.length < 300000; }),
+        videos: state.videos.filter(function(v) { return v.isEmbed || (v.src && v.src.indexOf("http") === 0); })
+      };
+      await db.ref("apmssocial_folder").set(cloudData);
+    } catch (e) {}
+  }
+
+  var stamp = nowStamp();
+  $("saveBadge").textContent = useFirebase ? "🟢 Live & Saved (" + stamp + ")" : "● Saved (" + stamp + ")";
+  if ($("adminSyncText")) $("adminSyncText").textContent = "✅ Updated: " + stamp;
+}
+
+async function loadAllData() {
+  try {
+    var idb = await openIDB();
+    var tx = idb.transaction(STORE_NAME, "readonly");
+    var req = tx.objectStore(STORE_NAME).get("folderData");
+    req.onsuccess = function() {
+      if (req.result) {
+        state = {
+          links: req.result.links || [],
+          photos: req.result.photos || [],
+          videos: req.result.videos || []
+        };
+      }
+      renderAll();
+    };
+  } catch (e) {
+    renderAll();
+  }
+
+  if (useFirebase && db) {
+    db.ref("apmssocial_folder").on("value", function(snap) {
+      var val = snap.val();
+      if (val) {
+        state.links = val.links || state.links;
+        if (val.photos) state.photos = val.photos;
+        if (val.videos) state.videos = val.videos;
+        renderAll();
+      }
+    });
+  }
+}
+
+// ================================================================
+// ADMIN LOGIN & SESSION
+// ================================================================
+function openLogin() {
+  $("loginErr").textContent = "";
+  $("admUser").value = "";
+  $("admPass").value = "";
+  $("loginModal").classList.add("open");
+  setTimeout(function() { $("admUser").focus(); }, 60);
+}
+function closeLogin() { $("loginModal").classList.remove("open"); }
+
+function doAdminLogin() {
+  var u = ($("admUser").value || "").trim().toUpperCase();
+  var p = ($("admPass").value || "").trim();
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    isAdmin = true;
+    sessionStorage.setItem("apms_social_admin", "1");
+    closeLogin();
+    updateAuthUI();
+    renderAll();
+  } else {
+    $("loginErr").textContent = "Invalid username or password.";
+  }
+}
+
+function adminLogout() {
+  isAdmin = false;
+  sessionStorage.removeItem("apms_social_admin");
+  updateAuthUI();
+  renderAll();
+}
+
+function updateAuthUI() {
+  $("adminPanel").style.display = isAdmin ? "block" : "none";
+  $("adminBtn").style.display = isAdmin ? "none" : "inline-block";
+  $("logoutBtn").style.display = isAdmin ? "inline-block" : "none";
+}
+
+// ================================================================
+// ADD, EDIT, DELETE SINGLE & DELETE ALL
+// ================================================================
+async function addLink() {
+  var title = ($("linkTitle").value || "").trim();
+  var url = ($("linkUrl").value || "").trim();
+  if (!title || !url) { alert("Please enter both Display Name and Website URL."); return; }
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+  var ts = Date.now();
+  state.links.unshift({
+    id: String(ts),
+    ts: ts,
+    title: title,
+    url: url,
+    updatedAt: nowStamp()
+  });
+  $("linkTitle").value = "";
+  $("linkUrl").value = "";
+  await saveAllData();
+  renderAll();
+}
+
+function compressImage(file) {
+  return new Promise(function(resolve) {
+    var rd = new FileReader();
+    rd.onload = function() {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 1000, w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+async function addPhoto() {
+  var title = ($("photoTitle").value || "").trim() || "School Photo";
+  var file = $("photoFile").files && $("photoFile").files[0];
+  var url = ($("photoUrl").value || "").trim();
+  if (!file && !url) { alert("Please choose a photo file or enter an Image URL."); return; }
+
+  var src = file ? await compressImage(file) : url;
+  var ts = Date.now();
+  state.photos.unshift({
+    id: String(ts),
+    ts: ts,
+    title: title,
+    src: src,
+    updatedAt: nowStamp()
+  });
+  $("photoTitle").value = "";
+  $("photoFile").value = "";
+  $("photoUrl").value = "";
+  await saveAllData();
+  renderAll();
+}
+
+function parseVideoUrl(url) {
+  var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (yt) return { isEmbed: true, src: "https://www.youtube.com/embed/" + yt[1] };
+  return { isEmbed: false, src: url };
+}
+
+async function addVideo() {
+  var title = ($("videoTitle").value || "").trim() || "School Video";
+  var file = $("videoFile").files && $("videoFile").files[0];
+  var url = ($("videoUrl").value || "").trim();
+  if (!file && !url) { alert("Please upload a video file or enter a YouTube/MP4 URL."); return; }
+
+  var ts = Date.now();
+  var item = {
+    id: String(ts),
+    ts: ts,
+    title: title,
+    updatedAt: nowStamp(),
+    isEmbed: false,
+    src: ""
+  };
+  if (file) {
+    item.blob = file;
+  } else {
+    var parsed = parseVideoUrl(url);
+    item.isEmbed = parsed.isEmbed;
+    item.src = parsed.src;
+  }
+  state.videos.unshift(item);
+  $("videoTitle").value = "";
+  $("videoFile").value = "";
+  $("videoUrl").value = "";
+  await saveAllData();
+  renderAll();
+}
+
+function openEdit(type, id) {
+  var item = state[type].find(function(x) { return x.id === id; });
+  if (!item) return;
+  editingTarget = { type: type, id: id };
+  $("editTitleInput").value = item.title || "";
+  if (type === "links") {
+    $("editUrlField").style.display = "block";
+    $("editUrlInput").value = item.url || "";
+  } else if (!item.blob) {
+    $("editUrlField").style.display = "block";
+    $("editUrlInput").value = item.src || "";
+  } else {
+    $("editUrlField").style.display = "none";
+  }
+  $("editModal").classList.add("open");
+}
+
+function closeEdit() {
+  editingTarget = null;
+  $("editModal").classList.remove("open");
+}
+
+async function saveEdit() {
+  if (!editingTarget) return;
+  var item = state[editingTarget.type].find(function(x) { return x.id === editingTarget.id; });
+  if (!item) { closeEdit(); return; }
+
+  var newTitle = ($("editTitleInput").value || "").trim();
+  if (!newTitle) { alert("Title cannot be empty."); return; }
+  item.title = newTitle;
+
+  if ($("editUrlField").style.display !== "none") {
+    var newUrl = ($("editUrlInput").value || "").trim();
+    if (editingTarget.type === "links" && newUrl) {
+      if (!/^https?:\/\//i.test(newUrl)) newUrl = "https://" + newUrl;
+      item.url = newUrl;
+    } else if (editingTarget.type === "photos" && newUrl) {
+      item.src = newUrl;
+    } else if (editingTarget.type === "videos" && newUrl) {
+      var parsed = parseVideoUrl(newUrl);
+      item.isEmbed = parsed.isEmbed;
+      item.src = parsed.src;
+    }
+  }
+
+  item.ts = Date.now();
+  item.updatedAt = nowStamp();
+  closeEdit();
+  await saveAllData();
+  renderAll();
+}
+
+async function deleteItem(type, id) {
+  if (!confirm("Are you sure you want to delete this item?")) return;
+  state[type] = state[type].filter(function(x) { return x.id !== id; });
+  await saveAllData();
+  renderAll();
+}
+
+async function deleteAllData() {
+  if (!confirm("WARNING: This will permanently delete ALL links, photos, and videos from APMS SOCIAL. Continue?")) return;
+  state = { links: [], photos: [], videos: [] };
+  await saveAllData();
+  renderAll();
+}
+
+// ================================================================
+// FILTER & RENDER
+// ================================================================
+function setFilter(f, btn) {
+  document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+  if (btn) btn.classList.add("active");
+  $("secLinks").style.display = (f === "all" || f === "links") ? "block" : "none";
+  $("secPhotos").style.display = (f === "all" || f === "photos") ? "block" : "none";
+  $("secVideos").style.display = (f === "all" || f === "videos") ? "block" : "none";
+}
+
+function openLightbox(src) {
+  $("lbImg").src = src;
+  $("lightbox").classList.add("open");
+}
+
+function renderFolder() {
+  var allItems = [];
+  state.links.forEach(function(x) { allItems.push({ type: "links", label: "Link", title: x.title, updatedAt: x.updatedAt, ts: x.ts || 0, id: x.id }); });
+  state.photos.forEach(function(x) { allItems.push({ type: "photos", label: "Photo", title: x.title, updatedAt: x.updatedAt, ts: x.ts || 0, id: x.id }); });
+  state.videos.forEach(function(x) { allItems.push({ type: "videos", label: "Video", title: x.title, updatedAt: x.updatedAt, ts: x.ts || 0, id: x.id }); });
+
+  allItems.sort(function(a, b) { return b.ts - a.ts; });
+  $("folderCount").textContent = allItems.length + (allItems.length === 1 ? " Item" : " Items");
+
+  if (allItems.length === 0) {
+    $("folderList").innerHTML = '<div class="empty">Folder is currently empty. New uploads and edits appear here automatically with date and time.</div>';
+    return;
+  }
+
+  $("folderList").innerHTML = allItems.map(function(item) {
+    return '<div class="folder-row">' +
+      '<div class="folder-row-left">' +
+      '<span class="type-tag">' + item.label + '</span>' +
+      '<span class="folder-title">' + esc(item.title) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<span class="folder-time">🕒 ' + esc(item.updatedAt) + '</span>' +
+      (isAdmin ? '<button class="edit-btn" onclick="openEdit(\'' + item.type + '\',\'' + item.id + '\')">✏️ Edit</button>' +
+                 '<button class="danger" onclick="deleteItem(\'' + item.type + '\',\'' + item.id + '\')">🗑️</button>' : '') +
+      '</div></div>';
+  }).join("");
+}
+
+function renderAll() {
+  renderFolder();
+  $("cntLinks").textContent = state.links.length;
+  $("cntPhotos").textContent = state.photos.length;
+  $("cntVideos").textContent = state.videos.length;
+
+  // Links Grid
+  if (state.links.length === 0) {
+    $("gridLinks").innerHTML = '<div class="empty" style="grid-column:1/-1">No website links published yet.</div>';
+  } else {
+    $("gridLinks").innerHTML = state.links.map(function(l) {
+      return '<div class="link-card-wrap">' +
+        '<a class="link-tile" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+        '<div class="link-icon">🌐</div>' +
+        '<div class="link-info"><h3>' + esc(l.title) + '</h3><span>' + esc(l.url) + '</span></div>' +
+        '</a>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">' +
+        '<span class="card-meta">Updated: ' + esc(l.updatedAt) + '</span>' +
+        (isAdmin ? '<div class="card-actions">' +
+          '<button class="edit-btn" onclick="openEdit(\'links\',\'' + l.id + '\')">✏️ Edit</button>' +
+          '<button class="danger" onclick="deleteItem(\'links\',\'' + l.id + '\')">🗑️ Delete</button>' +
+          '</div>' : '') +
+        '</div></div>';
+    }).join("");
+  }
+
+  // Photos Grid
+  if (state.photos.length === 0) {
+    $("gridPhotos").innerHTML = '<div class="empty" style="grid-column:1/-1">No photos published yet.</div>';
+  } else {
+    $("gridPhotos").innerHTML = state.photos.map(function(p) {
+      return '<div class="card-3d">' +
+        '<div class="media-box" style="cursor:pointer" onclick="openLightbox(\'' + esc(p.src) + '\')">' +
+        '<img src="' + esc(p.src) + '" alt="' + esc(p.title) + '">' +
+        '</div>' +
+        '<div class="card-body">' +
+        '<div><h3>' + esc(p.title) + '</h3><div class="card-meta">Updated: ' + esc(p.updatedAt) + '</div></div>' +
+        (isAdmin ? '<div class="card-actions">' +
+          '<button class="edit-btn" onclick="openEdit(\'photos\',\'' + p.id + '\')">✏️ Edit</button>' +
+          '<button class="danger" onclick="deleteItem(\'photos\',\'' + p.id + '\')">🗑️ Delete</button>' +
+          '</div>' : '') +
+        '</div></div>';
+    }).join("");
+  }
+
+  // Videos Grid
+  if (state.videos.length === 0) {
+    $("gridVideos").innerHTML = '<div class="empty" style="grid-column:1/-1">No videos published yet.</div>';
+  } else {
+    $("gridVideos").innerHTML = state.videos.map(function(v) {
+      var videoSrc = v.blob ? URL.createObjectURL(v.blob) : v.src;
+      var mediaHTML = v.isEmbed
+        ? '<iframe src="' + esc(videoSrc) + '" allowfullscreen></iframe>'
+        : '<video src="' + esc(videoSrc) + '" controls preload="metadata"></video>';
+      return '<div class="card-3d">' +
+        '<div class="media-box">' + mediaHTML + '</div>' +
+        '<div class="card-body">' +
+        '<div><h3>' + esc(v.title) + '</h3><div class="card-meta">Updated: ' + esc(v.updatedAt) + '</div></div>' +
+        (isAdmin ? '<div class="card-actions">' +
+          '<button class="edit-btn" onclick="openEdit(\'videos\',\'' + v.id + '\')">✏️ Edit</button>' +
+          '<button class="danger" onclick="deleteItem(\'videos\',\'' + v.id + '\')">🗑️ Delete</button>' +
+          '</div>' : '') +
+        '</div></div>';
+    }).join("");
+  }
+}
+
+// Initialize
+if (sessionStorage.getItem("apms_social_admin") === "1") isAdmin = true;
+updateAuthUI();
+loadAllData();
+</script>
+</body>
+</html>
